@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calculadora de Rede - WebSocket</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+      text-align: center;
+    }
+    .calculator {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .input-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: inline-block;
+      width: 100px;
+      font-weight: bold;
+    }
+    input, select {
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      width: 200px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-calculate {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .btn-calculate:hover {
+      background-color: #45a049;
+    }
+    .btn-close {
+      background-color: #f44336;
+      color: white;
+    }
+    .btn-close:hover {
+      background-color: #da190b;
+    }
+    #log {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 15px;
+      border-radius: 4px;
+      max-height: 400px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧮 Calculadora de Rede com WebSocket</h1>
+  
+  <div class="calculator">
+    <h2>Realizar Cálculo</h2>
+    
+    <div class="input-group">
+      <label>Operação:</label>
+      <select id="operation">
+        <option value="ADD">ADD (Adição)</option>
+        <option value="SUB">SUB (Subtração)</option>
+        <option value="MUL">MUL (Multiplicação)</option>
+        <option value="DIV">DIV (Divisão)</option>
+      </select>
+    </div>
+    
+    <div class="input-group">
+      <label>Operando 1:</label>
+      <input id="operand1" type="number" step="any" placeholder="Ex: 5.2" value="10" />
+    </div>
+    
+    <div class="input-group">
+      <label>Operando 2:</label>
+      <input id="operand2" type="number" step="any" placeholder="Ex: 3.8" value="5" />
+    </div>
+    
+    <div>
+      <button id="calcBtn" class="btn-calculate" onclick="calcular()">Calcular</button>
+      <button id="closeBtn" class="btn-close" onclick="encerrar()">Encerrar Conexão</button>
+    </div>
+  </div>
+
+  <h2>Log de Comunicação</h2>
+  <pre id="log"></pre>
+
+  <script type="module" src="client.ts"></script>
+</body>
+</html>

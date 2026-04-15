@@ -1,0 +1,18 @@
+# Node modules
+node_modules/
+npm-debug.log*
+
+# Build outputs
+dist/
+.parcel-cache/
+
+# OS files
+.DS_Store
+__MACOSX/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
